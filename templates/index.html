@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form div {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .prediction-result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Breast Cancer Prediction Application</h1>
+        <p>Enter the five tumor features below to get a diagnosis prediction.</p>
+        
+        <form action="/predict" method="POST">
+            <div>
+                <label for="mean radius">Mean Radius:</label>
+                <input type="number" id="mean radius" name="mean radius" step="any" placeholder="e.g., 17.99" required>
+            </div>
+            <div>
+                <label for="mean texture">Mean Texture:</label>
+                <input type="number" id="mean texture" name="mean texture" step="any" placeholder="e.g., 10.38" required>
+            </div>
+            <div>
+                <label for="mean perimeter">Mean Perimeter:</label>
+                <input type="number" id="mean perimeter" name="mean perimeter" step="any" placeholder="e.g., 122.80" required>
+            </div>
+            <div>
+                <label for="mean area">Mean Area:</label>
+                <input type="number" id="mean area" name="mean area" step="any" placeholder="e.g., 1001.0" required>
+            </div>
+            <div>
+                <label for="mean smoothness">Mean Smoothness:</label>
+                <input type="number" id="mean smoothness" name="mean smoothness" step="any" placeholder="e.g., 0.11840" required>
+            </div>
+            <button type="submit">Predict Diagnosis</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="prediction-result">
+                {{ prediction_text }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
